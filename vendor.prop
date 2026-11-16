@@ -1,0 +1,15 @@
+# Fingerprint
+ro.vendor.fingerprint.type=side
+
+# Audio
+ro.config.vc_call_vol_default=4
+ro.config.vc_call_vol_steps=11
+
+ro.hardware.chipname=MT6769T
+
+# Netflix
+ro.netflix.bsp_rev=MTK6769-33944-1
+
+# DPI
+ro.sf.lcd_density=420
+
