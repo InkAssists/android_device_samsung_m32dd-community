@@ -11,7 +11,7 @@
      limitations under the License.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.android.frameworksres.overlay.m32f">
+    package="com.android.frameworksres.overlay.m32dd">
 
     <application android:hasCode="false" />
     <overlay

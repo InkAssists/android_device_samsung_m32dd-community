@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-#run PYTHONPATH=$PWD/tools/extract-utils python device/samsung/m32f/extract-files.py <source>
+#run PYTHONPATH=$PWD/tools/extract-utils python device/samsung/m32dd/extract-files.py <source>
 
 from extract_utils.fixups_blob import (
     blob_fixup,
@@ -20,7 +20,7 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
-    'vendor/samsung/m32f',
+    'vendor/samsung/m32dd',
     'hardware/mediatek',
     'hardware/samsung',
     'device/samsung/mt6768-common',
@@ -99,7 +99,7 @@ blob_fixups: blob_fixups_user_type = {
 }  # fmt: skip
 
 module = ExtractUtilsModule(
-    'm32f',
+    'm32dd',
     'samsung',
     blob_fixups=blob_fixups,
     lib_fixups=lib_fixups,

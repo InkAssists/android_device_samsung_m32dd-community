@@ -7,7 +7,7 @@
 # Inherit common tree
 include device/samsung/mt6768-common/BoardConfigCommon.mk
 
-DEVICE_PATH := device/samsung/m32f
+DEVICE_PATH := device/samsung/m32dd
 
 # dtbo: SKU-exaktes Stock-Prebuilt aus M325FXXSDDYE3 (Include-then-Override
 # nach Common-BoardConfig, PLAN-M325F-DUAL-BUILD §4/§5 Stufe 4)
@@ -23,4 +23,4 @@ TARGET_SCREEN_WIDTH := 1080
 TARGET_RECOVERY_DENSITY := xxhdpi
 
 # Inherit the proprietary files
-include vendor/samsung/m32f/BoardConfigVendor.mk
+include vendor/samsung/m32dd/BoardConfigVendor.mk

@@ -10,7 +10,7 @@ $(call inherit-product, device/samsung/mt6768-common/common.mk)
 # Inherit 4gb dalvik vm
 $(call inherit-product, frameworks/native/build/phone-xhdpi-4096-dalvik-heap.mk)
 
-DEVICE_PATH := device/samsung/m32f
+DEVICE_PATH := device/samsung/m32dd
 
 # Configs (Audio wie m32 - gleiche Hardware). Bewusst KEIN configs/nfc:
 # der SM-M325F hat laut Firmware-Diff keinen NFC-Stack (PLAN-M325F-DUAL-BUILD §6)
@@ -20,9 +20,9 @@ PRODUCT_COPY_FILES += \
 PRODUCT_ENFORCE_RRO_TARGETS := *
 
 # Power-Profil RRO mit 6000 mAh (SM-M325F). FrameworksResOverlayCommon ist
-# fuer m32f per Gate in mt6768-common/common.mk ausgeschlossen (Stufe 5).
+# fuer m32dd per Gate in mt6768-common/common.mk ausgeschlossen (Stufe 5).
 PRODUCT_PACKAGES += \
-    FrameworksResOverlayM32f
+    FrameworksResOverlayM32dd
 
 # Power
 TARGET_TAP_TO_WAKE_NODE := /sys/touchpanel/double_tap
@@ -39,4 +39,4 @@ PRODUCT_AAPT_PREF_CONFIG := xxhdpi
 TARGET_SCREEN_DENSITY := 420
 
 # Inherit the proprietary files
-$(call inherit-product, vendor/samsung/m32f/m32f-vendor.mk)
+$(call inherit-product, vendor/samsung/m32dd/m32dd-vendor.mk)
