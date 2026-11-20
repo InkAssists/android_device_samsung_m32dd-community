@@ -4,23 +4,15 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# Inherit common tree
-include device/samsung/mt6768-common/BoardConfigCommon.mk
-
-DEVICE_PATH := device/samsung/m32dd
-
-# dtbo: SKU-exaktes Stock-Prebuilt aus M325FXXSDDYE3 (Include-then-Override
-# nach Common-BoardConfig, PLAN-M325F-DUAL-BUILD §4/§5 Stufe 4)
-BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilts/dtbo.img
-
-# Properties
-TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
-
-# Bootanimation
-TARGET_BOOT_ANIMATION_RES := 1080
-TARGET_SCREEN_HEIGHT := 2400
-TARGET_SCREEN_WIDTH := 1080
-TARGET_RECOVERY_DENSITY := xxhdpi
-
-# Inherit the proprietary files
-include vendor/samsung/m32dd/BoardConfigVendor.mk
+# Dieser Tree wird NICHT als BoardConfig verwendet.
+#
+# AOSP/Lineage sucht das BoardConfig ausschliesslich ueber PRODUCT_DEVICE
+# (build/make/core/board_config.mk: find -path '*/$(TARGET_DEVICE)/BoardConfig.mk').
+# Fuer lineage_m32dd ist PRODUCT_DEVICE := m32, also gilt
+# device/samsung/m32/BoardConfig.mk - dort werden dtbo und Vendor-Blobs
+# ueber TARGET_PRODUCT auf diese SKU umgeschaltet.
+#
+# Wenn dieses File greift, wurde PRODUCT_DEVICE wieder auf eine erfundene
+# Kennung gesetzt. Dann soll der Build sofort und laut abbrechen, statt ein
+# uninstallierbares OTA zu produzieren (E3004-Fiasko vom 17.11.2026).
+$(error device/samsung/m32dd/BoardConfig.mk darf nicht aktiv sein: PRODUCT_DEVICE ist "$(TARGET_DEVICE)". Bei lineage_m32dd muss PRODUCT_DEVICE := m32 sein; SKU-Unterschiede laufen ueber TARGET_PRODUCT/TARGET_SAMSUNG_SKU)
