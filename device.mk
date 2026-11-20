@@ -38,5 +38,9 @@ PRODUCT_AAPT_CONFIG := normal hdpi xhdpi xxhdpi xxxhdpi
 PRODUCT_AAPT_PREF_CONFIG := xxhdpi
 TARGET_SCREEN_DENSITY := 420
 
-# Inherit the proprietary files
+# Inherit the proprietary files.
+# Der India-Baum liefert nur noch das Delta (10 Dateien, siehe m32dd-vendor.mk);
+# alles andere kommt aus dem EU-Satz und mt6768-common - per SHA-256 geprueft
+# identisch. Ein zweiter Modul-Satz fuehrte zu Partitionskonflikten (libmnl).
+$(call inherit-product, vendor/samsung/m32/m32-vendor.mk)
 $(call inherit-product, vendor/samsung/m32dd/m32dd-vendor.mk)
