@@ -4,6 +4,10 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# India sidetone trial: this copy must precede the common copy (first wins).
+PRODUCT_COPY_FILES += \
+    device/samsung/m32dd/configs/audio/audio_device.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_device.xml
+
 # Inherit common makefile
 $(call inherit-product, device/samsung/mt6768-common/common.mk)
 
@@ -15,7 +19,8 @@ DEVICE_PATH := device/samsung/m32dd
 # Configs (Audio wie m32 - gleiche Hardware). Bewusst KEIN configs/nfc:
 # der SM-M325F hat laut Firmware-Diff keinen NFC-Stack (PLAN-M325F-DUAL-BUILD §6)
 PRODUCT_COPY_FILES += \
-    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/audio,$(TARGET_COPY_OUT_VENDOR)/etc)
+    $(filter-out %:$(TARGET_COPY_OUT_VENDOR)/etc/audio_device.xml,\
+        $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/audio,$(TARGET_COPY_OUT_VENDOR)/etc))
 
 PRODUCT_ENFORCE_RRO_TARGETS := *
 

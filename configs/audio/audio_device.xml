@@ -228,7 +228,7 @@
             <kctl name="MTKAIF_DMIC" value="On" />
         </path>
         <path name="sidetone_switch" value="turnon">
-            <kctl name="Sidetone Filter Switch" value="1" />
+            <kctl name="Sidetone Filter Switch" value="0" />
         </path>
         <path name="sidetone_switch" value="turnoff">
             <kctl name="Sidetone Filter Switch" value="0" />
