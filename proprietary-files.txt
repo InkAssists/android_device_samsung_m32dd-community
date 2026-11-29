@@ -39,7 +39,7 @@ vendor/firmware/aw8896_fw_e.bin
 vendor/firmware/aw8896_reg.bin
 vendor/lib/hw/android.hardware.audio@6.0-impl-mediatek.so
 vendor/lib/hw/android.hardware.audio@7.0-impl-mediatek.so
-vendor/lib/hw/audio.primary.mt6768.so|46ba346e1524f71824d3d6d2cd30574cd147b91a|405b36281afcadf969198496810d943f5a1abf50
+vendor/lib/hw/audio.primary.mt6768.so|46ba346e1524f71824d3d6d2cd30574cd147b91a|4d6f7382678c7472f14e49df30d8d5d4fcad4e31
 vendor/lib/hw/audio.sec_primary.default.so
 vendor/lib/hw/vendor.samsung.hardware.audio@1.0-impl.so
 vendor/lib/libMtkSpeechEnh.so

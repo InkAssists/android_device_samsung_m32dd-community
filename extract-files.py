@@ -44,12 +44,13 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/vendor.samsung.hardware.light-V1-ndk_platform.so'): blob_fixup()
         .replace_needed('android.hardware.light-V1-ndk_platform.so', 'android.hardware.light-V1-ndk.so'),
 
+    # Keep current libutils for the primary audio HAL: libutils-v31.so still
+    # advertises SONAME libutils.so and breaks the current libhidlbase.so.
     (
         'vendor/lib/sensors.inputvirtual.so',
         'vendor/lib/sensors.sensorhub.so',
         'vendor/lib64/sensors.inputvirtual.so',
         'vendor/lib64/sensors.sensorhub.so',
-        'vendor/lib/hw/audio.primary.mt6768.so',
         'vendor/bin/hw/vendor.samsung.hardware.camera.provider@4.0-service_64'): blob_fixup()
         .replace_needed('libutils.so', 'libutils-v31.so'),
 
